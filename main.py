@@ -3,7 +3,7 @@ import sys
 import logging
 from typing import Mapping
 
-from src.notion_client import fetch_done_pages, update_page_status
+from src.notion_client import fetch_done_pages, fetch_pages_by_status, update_page_status
 from src.selector import select_topics_per_group, TARGET_GROUPS
 from src.telegram_client import format_telegram_message, send_telegram_message
 
@@ -38,6 +38,35 @@ def run_daily_job(env: Mapping[str, str] | None = None) -> int:
         return 1
 
     logger.info(f"Found {len(pages)} candidate pages with status 'Done 🙌'.")
+
+    if not pages:
+        logger.info("No 'Done 🙌' pages left. Checking 'Ôn Tập' pages to reset...")
+        try:
+            review_pages = fetch_pages_by_status(database_id, "Ôn Tập", notion_token)
+        except Exception as e:
+            logger.error(f"Failed to query 'Ôn Tập' pages in Notion database: {e}")
+            return 1
+
+        if review_pages:
+            logger.info(f"Found {len(review_pages)} 'Ôn Tập' pages. Resetting status to 'Done 🙌'...")
+            reset_failures = 0
+            for page in review_pages:
+                page_id = page.get("id")
+                if not page_id or not update_page_status(page_id, "Done 🙌", notion_token):
+                    logger.error(f"Failed to reset page {page_id} status to 'Done 🙌'.")
+                    reset_failures += 1
+
+            if reset_failures == len(review_pages):
+                logger.error("All 'Ôn Tập' pages failed to reset to 'Done 🙌'. Aborting.")
+                return 1
+
+            try:
+                pages = fetch_done_pages(database_id, notion_token)
+            except Exception as e:
+                logger.error(f"Failed to re-query 'Done 🙌' pages after reset: {e}")
+                return 1
+            logger.info(f"After reset, found {len(pages)} candidate pages with status 'Done 🙌'.")
+
     selection = select_topics_per_group(pages, TARGET_GROUPS)
 
     # Format Telegram message
