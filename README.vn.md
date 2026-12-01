@@ -12,7 +12,7 @@ Bot tự động gửi tin nhắn ôn tập kiến thức Flutter mỗi ngày v�
 
 ## 📌 Cách Thức Hoạt Động
 
-1. **Lịch chạy tự động:** 08:00 sáng hàng ngày (giờ Việt Nam, tương ứng `01:00 UTC`).
+1. **Lịch chạy tự động:** Gửi thông báo hàng ngày không có giờ cố định.
 2. **Bộ lọc kiến thức:** Quét bảng Notion lấy các bài có `Status` là `Done 🙌`.
 3. **Phân nhóm thông minh:** Chọn đúng **1 bài cho mỗi nhóm kiến thức**:
    * `1. Kiến thức Flutter`
@@ -51,14 +51,13 @@ Bot tự động gửi tin nhắn ôn tập kiến thức Flutter mỗi ngày v�
   https://app.notion.com/p/<DATABASE_ID>?v=<VIEW_ID>...
   ```
 * Chuỗi 32 ký tự (chữ và số) nằm ngay trước dấu `?v=` chính là `NOTION_DATABASE_ID`.  
-  *(Ví dụ: `b5188acb4fbb45049e9a4c5f93059c5a` hoặc `1a29fb0910fe42f4adbb5ddada0ee6e0`)*.
 
 ---
 
 ### 3. Lấy `TELEGRAM_BOT_TOKEN`
 1. Mở ứng dụng Telegram, tìm bot [@BotFather](https://t.me/botfather).
 2. Gửi lệnh `/newbot`, sau đó làm theo hướng dẫn để đặt tên và username cho bot của bạn.
-3. BotFather sẽ trả về một token API có dạng: `123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ`. Đây là `TELEGRAM_BOT_TOKEN`.
+3. BotFather sẽ trả về một token API. Đây là `TELEGRAM_BOT_TOKEN`.
 4. **Lưu ý:** Tìm kiếm bot của bạn trên Telegram và bấm nút **Start** (`/start`) để mở luồng chat với bot.
 
 ---
@@ -77,10 +76,10 @@ Bot tự động gửi tin nhắn ôn tập kiến thức Flutter mỗi ngày v�
 
 | Secret Name | Giá trị mẫu / Mô tả |
 |---|---|
-| `NOTION_TOKEN` | `secret_xxxxxxxxxxxxxxxxxxxxxxxxxxxx` |
-| `NOTION_DATABASE_ID` | `b5188acb4fbb45049e9a4c5f93059c5a` |
-| `TELEGRAM_BOT_TOKEN` | `123456789:ABCdefGhIJK...` |
-| `TELEGRAM_CHAT_ID` | `987654321` |
+| `NOTION_TOKEN` | `your_secret_token` |
+| `NOTION_DATABASE_ID` | `your_notion_database_id` |
+| `TELEGRAM_BOT_TOKEN` | `your_telegram_bot_token` |
+| `TELEGRAM_CHAT_ID` | `your_telegram_chat_id` |
 
 ---
 
@@ -103,10 +102,10 @@ Nếu bạn muốn chạy thử trực tiếp trên máy tính:
    ```
 2. Thiết lập biến môi trường (Windows PowerShell):
    ```powershell
-   $env:NOTION_TOKEN="secret_..."
-   $env:NOTION_DATABASE_ID="b518..."
-   $env:TELEGRAM_BOT_TOKEN="1234..."
-   $env:TELEGRAM_CHAT_ID="987..."
+   $env:NOTION_TOKEN="..."
+   $env:NOTION_DATABASE_ID="..."
+   $env:TELEGRAM_BOT_TOKEN="..."
+   $env:TELEGRAM_CHAT_ID="..."
    python main.py
    ```
 3. Chạy toàn bộ Unit Tests:
