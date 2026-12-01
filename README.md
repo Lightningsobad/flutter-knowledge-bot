@@ -12,7 +12,7 @@ An automated Telegram bot that delivers daily Flutter review topics from your No
 
 ## 📌 How It Works
 
-1. **Daily Schedule:** Runs every morning at 08:00 AM UTC+7 (`01:00 UTC`).
+1. **Daily Schedule:** Runs every day.
 2. **Status Filter:** Queries Notion for topics marked as `Done 🙌`.
 3. **Smart Categorization:** Picks exactly **1 topic from each knowledge group**:
    * `1. Kiến thức Flutter` (Flutter Core)
@@ -57,14 +57,14 @@ You only need **4 secrets** configured in your GitHub repository:
 ### 3. `TELEGRAM_BOT_TOKEN`
 1. Open Telegram and search for [@BotFather](https://t.me/botfather).
 2. Send `/newbot` and follow the prompts to choose a name and username.
-3. BotFather will provide an API token (`123456789:ABCdefGhIJK...`). This is `TELEGRAM_BOT_TOKEN`.
+3. BotFather will provide an API token. This is `TELEGRAM_BOT_TOKEN`.
 4. **Note:** Open a chat with your new bot and click **Start** (`/start`).
 
 ---
 
 ### 4. `TELEGRAM_CHAT_ID`
 1. Search for [@userinfobot](https://t.me/userinfobot) or [@getmyid_bot](https://t.me/getmyid_bot) on Telegram and click **Start**.
-2. Copy the numeric ID from the `Id:` field (e.g., `987654321`). This is `TELEGRAM_CHAT_ID`.
+2. Copy the numeric ID from the `Id:` field. This is `TELEGRAM_CHAT_ID`.
 
 ---
 
@@ -76,10 +76,10 @@ You only need **4 secrets** configured in your GitHub repository:
 
 | Secret Name | Description / Example |
 |---|---|
-| `NOTION_TOKEN` | `secret_xxxxxxxxxxxxxxxxxxxxxxxxxxxx` |
-| `NOTION_DATABASE_ID` | `b5188acb4fbb45049e9a4c5f93059c5a` |
-| `TELEGRAM_BOT_TOKEN` | `123456789:ABCdefGhIJK...` |
-| `TELEGRAM_CHAT_ID` | `987654321` |
+| `NOTION_TOKEN` | `your_secret_token` |
+| `NOTION_DATABASE_ID` | `your_notion_database_id` |
+| `TELEGRAM_BOT_TOKEN` | `your_telegram_bot_token` |
+| `TELEGRAM_CHAT_ID` | `your_telegram_chat_id` |
 
 ---
 
@@ -100,10 +100,10 @@ You don't need to wait for 8:00 AM:
 pip install -r requirements.txt
 
 # 2. Run with environment variables (PowerShell)
-$env:NOTION_TOKEN="secret_..."
-$env:NOTION_DATABASE_ID="b518..."
-$env:TELEGRAM_BOT_TOKEN="1234..."
-$env:TELEGRAM_CHAT_ID="987..."
+$env:NOTION_TOKEN="..."
+$env:NOTION_DATABASE_ID="..."
+$env:TELEGRAM_BOT_TOKEN="..."
+$env:TELEGRAM_CHAT_ID="..."
 python main.py
 
 # 3. Run unit tests
